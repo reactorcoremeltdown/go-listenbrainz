@@ -91,9 +91,7 @@ func GetSubmissionTime(d time.Duration) (time.Duration, error) {
 
 // SubmitRequest creates and executes a request containing the JSON that's passed,
 // to the account delineated by the token.
-func SubmitRequest(json []byte, token string) (*http.Response, error) {
-	url := "https://api.listenbrainz.org/1/submit-listens"
-
+func SubmitRequest(json []byte, url, token string) (*http.Response, error) {
 	req, err := http.NewRequest("POST", url, bytes.NewBuffer(json))
 	if err != nil {
 		return nil, err
@@ -107,22 +105,22 @@ func SubmitRequest(json []byte, token string) (*http.Response, error) {
 }
 
 // SubmitPlayingNow posts the given track to ListenBrainz as what's playing now.
-func SubmitPlayingNow(track Track, token string) (*http.Response, error) {
+func SubmitPlayingNow(track Track, url, token string) (*http.Response, error) {
 	json, err := json.Marshal(FormatPlayingNow(track))
 	if err != nil {
 		return nil, err
 	}
 
-	return SubmitRequest(json, token)
+	return SubmitRequest(json, url, token)
 }
 
 // SubmitSingle posts the given track to ListenBrainz as a single listen
 // with the given time.
-func SubmitSingle(track Track, token string, time int64) (*http.Response, error) {
+func SubmitSingle(track Track, url, token string, time int64) (*http.Response, error) {
 	json, err := json.Marshal(FormatSingle(track, time))
 	if err != nil {
 		return nil, err
 	}
 
-	return SubmitRequest(json, token)
+	return SubmitRequest(json, url, token)
 }
